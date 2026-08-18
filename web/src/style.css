@@ -1,0 +1,181 @@
+@import 'tailwindcss';
+
+/* Тёмная тема переключается классом на <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Noto Sans', sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+@layer base {
+  :root {
+    /* Светлая тема */
+    --c-bg: #f6f7f9;
+    --c-surface: #ffffff;
+    --c-surface-2: #f1f3f6;
+    --c-border: #e2e5ea;
+    --c-border-strong: #cbd1da;
+    --c-text: #12151b;
+    --c-text-dim: #5b6472;
+    --c-text-faint: #8b93a1;
+    --c-accent: #4f46e5;
+    --c-accent-hover: #4338ca;
+    --c-accent-soft: #eef2ff;
+  }
+
+  .dark {
+    /* Тёмная тема (по умолчанию) */
+    --c-bg: #0b0d12;
+    --c-surface: #12151c;
+    --c-surface-2: #171b24;
+    --c-border: #232833;
+    --c-border-strong: #313846;
+    --c-text: #e6e9ef;
+    --c-text-dim: #9aa3b2;
+    --c-text-faint: #6b7484;
+    --c-accent: #6366f1;
+    --c-accent-hover: #7c7ff5;
+    --c-accent-soft: #1b1f36;
+  }
+
+  html,
+  body,
+  #app {
+    height: 100%;
+  }
+
+  body {
+    background-color: var(--c-bg);
+    color: var(--c-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    font-size: 14px;
+  }
+
+  * {
+    border-color: var(--c-border);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--c-border-strong);
+    border-radius: 6px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--c-text-faint);
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  .surface {
+    background-color: var(--c-surface);
+  }
+  .surface-2 {
+    background-color: var(--c-surface-2);
+  }
+  .text-dim {
+    color: var(--c-text-dim);
+  }
+  .text-faint {
+    color: var(--c-text-faint);
+  }
+  .accent {
+    color: var(--c-accent);
+  }
+
+  .card {
+    background-color: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: 0.75rem;
+  }
+
+  .field {
+    width: 100%;
+    background-color: var(--c-surface-2);
+    border: 1px solid var(--c-border);
+    border-radius: 0.5rem;
+    padding: 0.4rem 0.65rem;
+    color: var(--c-text);
+    outline: none;
+    transition:
+      border-color 0.12s ease,
+      box-shadow 0.12s ease;
+  }
+  .field:focus {
+    border-color: var(--c-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-accent) 22%, transparent);
+  }
+  .field:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .field::placeholder {
+    color: var(--c-text-faint);
+  }
+  select.field {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--c-text-faint) 50%),
+      linear-gradient(135deg, var(--c-text-faint) 50%, transparent 50%);
+    background-position:
+      calc(100% - 15px) calc(50% + 1px),
+      calc(100% - 10px) calc(50% + 1px);
+    background-size:
+      5px 5px,
+      5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 1.75rem;
+  }
+
+  .label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--c-text-dim);
+    margin-bottom: 0.3rem;
+  }
+
+  .hr {
+    border-top: 1px solid var(--c-border);
+  }
+
+  /* CodeMirror */
+  .cm-editor {
+    height: 100%;
+    font-size: 13px;
+    font-family: var(--font-mono);
+  }
+  .cm-editor.cm-focused {
+    outline: none !important;
+  }
+  .cm-scroller {
+    font-family: var(--font-mono) !important;
+  }
+}
+
+/* Анимации */
+@keyframes dockster-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.anim-in {
+  animation: dockster-fade-in 0.15s ease-out;
+}

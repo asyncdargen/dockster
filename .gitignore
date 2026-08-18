@@ -1,0 +1,10 @@
+/dockster
+/data
+node_modules/
+web/dist/
+cmd/dockster/webdist/*
+!cmd/dockster/webdist/index.html
+*.db
+*.db-wal
+*.db-shm
+.DS_Store

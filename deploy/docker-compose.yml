@@ -1,0 +1,27 @@
+services:
+  dockster:
+    # Готовый образ из GHCR; замените на dockster:latest, если собираете сами.
+    image: ${DOCKSTER_IMAGE:-ghcr.io/asyncdargen/dockster:latest}
+    container_name: dockster
+    restart: unless-stopped
+    environment:
+      # Каталог данных обязан совпадать с путём на хосте: docker-демон разрешает
+      # bind-mount'ы compose-проектов относительно файловой системы хоста.
+      DOCKSTER_DATA: /opt/dockster/data
+      DOCKSTER_LISTEN: ":8080"
+      DOCKSTER_SHARED_NETWORK: dockster_shared
+      TZ: Europe/Moscow
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /opt/dockster/data:/opt/dockster/data
+    ports:
+      # Наружу порт не публикуем: доступ идёт через nginx (см. nginx/dockster.conf).
+      # Уберите префикс 127.0.0.1, если работаете без обратного прокси.
+      - "127.0.0.1:8090:8080"
+    networks:
+      - dockster_shared
+
+networks:
+  dockster_shared:
+    external: true
+    name: dockster_shared

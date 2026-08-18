@@ -1,0 +1,11 @@
+.git
+.gitignore
+*.md
+docs/
+deploy/
+web/node_modules
+web/dist
+cmd/dockster/webdist
+dockster
+*.db
+data/
